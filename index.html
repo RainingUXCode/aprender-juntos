@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprender Juntos — Tecnologia para Todos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       TELA DE AUTENTICAÇÃO (Login / Cadastro)
+       Exibida quando não há sessão ativa no localStorage.
+  ====================================================== -->
+  <main class="auth-page" id="auth-page" role="main">
+
+    <!-- Painel esquerdo: identidade visual e proposta de valor -->
+    <aside class="auth-brand" aria-hidden="true">
+      <div class="auth-brand__inner">
+        <div class="auth-brand__logo">
+          <img src="assets/logo-amarelo.png" alt="" aria-hidden="true" class="logo-icon" />
+          <span class="logo-text">Aprender Juntos</span>
+        </div>
+        <h1 class="auth-brand__headline">
+          Tecnologia<br />no seu tempo,<br />do seu jeito.
+        </h1>
+        <p class="auth-brand__sub">
+          Vídeos simples e fáceis de entender sobre como usar
+          o celular, o WhatsApp, o PIX e muito mais.
+        </p>
+        <ul class="auth-brand__pillars" role="list">
+          <li>
+            <span class="pillar-icon">&#127891;</span>
+            <span>Aprenda no seu ritmo</span>
+          </li>
+          <li>
+            <span class="pillar-icon">&#128100;</span>
+            <span>Comunidade acolhedora</span>
+          </li>
+          <li>
+            <span class="pillar-icon">&#128274;</span>
+            <span>Seguro e sem propagandas</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Detalhe decorativo de fundo -->
+      <div class="auth-brand__circle" aria-hidden="true"></div>
+    </aside>
+
+    <!-- Painel direito: formulário de autenticação -->
+    <section class="auth-form-panel" aria-label="Área de acesso">
+
+      <div class="auth-form-card">
+
+        <!-- Cabeçalho do card -->
+        <header class="auth-card__header">
+          <!-- Logo para mobile (visível apenas em telas pequenas) -->
+          <div class="auth-card__logo-mobile" aria-label="Aprender Juntos">
+            <img src="assets/logo-azul.png" alt="" aria-hidden="true" class="logo-icon" />
+            <span class="logo-text">Aprender Juntos</span>
+          </div>
+
+          <!-- Abas de navegação: Entrar / Criar Conta -->
+          <nav class="auth-tabs" role="tablist" aria-label="Modo de acesso">
+            <button class="auth-tab auth-tab--active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" onclick="switchTab('login')">
+              Entrar
+            </button>
+            <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register" onclick="switchTab('register')">
+              Criar Conta
+            </button>
+          </nav>
+        </header>
+
+        <!-- ── PAINEL: LOGIN ── -->
+        <div class="auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <p class="auth-panel__greeting">
+            Que bom ter você de volta! 😊<br />
+            Digite seu telefone para entrar.
+          </p>
+
+          <form id="form-login" novalidate onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label" for="login-phone">
+                Número de telefone
+              </label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#128222;</span>
+                <input type="tel" id="login-phone" name="phone" class="form-input" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="numeric" maxlength="15" aria-required="true" aria-describedby="login-phone-hint login-error" />
+              </div>
+              <span class="form-hint" id="login-phone-hint">
+                Use o mesmo número que você usou ao se cadastrar.
+              </span>
+            </div>
+
+            <!-- Área de erro — preenchida via JS -->
+            <div class="form-error" id="login-error" role="alert" aria-live="assertive" hidden></div>
+
+            <button type="submit" class="btn-primary" id="btn-login">
+              <span class="btn-text">Entrar</span>
+              <span class="btn-loader" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+
+          <p class="auth-panel__switch">
+            Ainda não tem conta?
+            <button class="link-btn" onclick="switchTab('register')">
+              Criar conta gratuita
+            </button>
+          </p>
+        </div>
+
+        <!-- ── PAINEL: CADASTRO ── -->
+        <div class="auth-panel auth-panel--hidden" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <p class="auth-panel__greeting">
+            Bem-vindo(a)! &#127881;<br />
+            Vamos criar sua conta. É bem rápido!
+          </p>
+
+          <form id="form-register" novalidate onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label class="form-label" for="register-name">
+                Como gostaria de ser chamado(a)?
+              </label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#128100;</span>
+                <input type="text" id="register-name" name="name" class="form-input" placeholder="Ex: Dona Maria, Seu João…" autocomplete="given-name" maxlength="40" aria-required="true" aria-describedby="register-name-hint" />
+              </div>
+              <span class="form-hint" id="register-name-hint">
+                Pode ser seu primeiro nome ou apelido — como preferir.
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="register-phone">
+                Número de telefone
+              </label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#128222;</span>
+                <input type="tel" id="register-phone" name="phone" class="form-input" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="numeric" maxlength="15" aria-required="true" aria-describedby="register-phone-hint register-error" />
+              </div>
+              <span class="form-hint" id="register-phone-hint">
+                Será usado somente para você entrar no site. Nada mais.
+              </span>
+            </div>
+
+            <!-- Área de erro — preenchida via JS -->
+            <div class="form-error" id="register-error" role="alert" aria-live="assertive" hidden></div>
+
+            <button type="submit" class="btn-primary" id="btn-register">
+              <span class="btn-text">Criar minha conta</span>
+              <span class="btn-loader" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+
+          <p class="auth-panel__switch">
+            Já tem uma conta?
+            <button class="link-btn" onclick="switchTab('login')">
+              Entrar agora
+            </button>
+          </p>
+        </div>
+
+      </div><!-- /.auth-form-card -->
+
+    </section><!-- /.auth-form-panel -->
+
+  </main><!-- /#auth-page -->
+
+
+  <!-- =====================================================
+       TELA DE FEED (RF03 · RF04)
+  ====================================================== -->
+  <div id="feed-page" class="page-hidden" aria-hidden="true">
+
+    <!-- ── Cabeçalho principal do app ── -->
+    <header class="feed-header" role="banner">
+      <div class="feed-header__inner">
+
+        <!-- Logo -->
+        <a href="#" class="feed-logo" aria-label="Aprender Juntos — página inicial">
+          <img src="assets/logo-azul.png" alt="" aria-hidden="true" class="logo-icon" />
+          <span class="logo-text">Aprender Juntos</span>
+        </a>
+
+        <!-- Ações do usuário -->
+        <div class="feed-header__actions">
+          <!-- Chip do usuário logado — nome injetado via JS -->
+          <div class="user-chip" id="user-chip" aria-label="Usuário logado">
+            <span class="user-chip__avatar" aria-hidden="true" id="user-avatar-initial"></span>
+            <span class="user-chip__name" id="user-display-name"></span>
+          </div>
+
+          <!-- Botão configurações -->
+          <button class="btn-settings" id="btn-settings" aria-label="Abrir configurações" onclick="openSettings()" title="Configurações">
+            <span class="btn-settings__icon" aria-hidden="true">⚙️</span>
+          </button>
+
+          <!-- Botão sair -->
+          <button class="btn-logout" id="btn-logout" aria-label="Sair da conta" onclick="handleLogout()" title="Sair">
+            <span class="btn-logout__label">Sair</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ── Boas-vindas personalizadas ── -->
+    <section class="feed-welcome" aria-label="Boas-vindas" id="feed-welcome">
+      <div class="feed-container">
+        <p class="feed-welcome__eyebrow">Olá,</p>
+        <!-- Nome do usuário injetado via JS -->
+        <h1 class="feed-welcome__name" id="welcome-name">…</h1>
+        <p class="feed-welcome__sub">
+          O que você gostaria de aprender hoje? &#128522;
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Conteúdo principal do feed ── -->
+    <main class="feed-main" role="main" id="feed-main">
+      <div class="feed-container">
+
+        <!-- SEÇÃO 0: Meus Favoritos (RF05) — visível somente se houver itens -->
+        <section class="feed-section feed-section--favorites" id="section-favorites" aria-labelledby="heading-favorites" aria-live="polite">
+          <header class="feed-section__header">
+            <div class="feed-section__title-group">
+              <span class="feed-section__icon" aria-hidden="true">&#11088;</span>
+              <h2 class="feed-section__title" id="heading-favorites">
+                Meus Favoritos
+              </h2>
+            </div>
+            <p class="feed-section__subtitle">
+              Os vídeos que você guardou para assistir ou rever com calma
+            </p>
+          </header>
+
+          <div class="video-grid" id="grid-favorites" role="list" aria-label="Vídeos favoritos">
+            <!-- Preenchido via JS por renderFavorites() -->
+          </div>
+        </section>
+
+        <!-- SEÇÃO 1: Recomendados para você -->
+        <section class="feed-section" id="section-recommended" aria-labelledby="heading-recommended">
+          <header class="feed-section__header">
+            <div class="feed-section__title-group">
+              <span class="feed-section__icon" aria-hidden="true">&#127775;</span>
+              <h2 class="feed-section__title" id="heading-recommended">
+                Recomendados para você
+              </h2>
+            </div>
+            <p class="feed-section__subtitle">
+              Vídeos escolhidos especialmente para facilitar seu dia a dia
+            </p>
+          </header>
+
+          <!-- Grade de cards — preenchida via JS -->
+          <!-- Estado: carregando (skeletons) -->
+          <div class="video-grid" id="grid-recommended" role="list" aria-label="Vídeos recomendados" aria-live="polite" aria-busy="true">
+            <!-- Skeletons de carregamento (RF04 / RNF04) -->
+            <div class="video-skeleton" aria-hidden="true">
+              <div class="skeleton-thumb"></div>
+              <div class="skeleton-line skeleton-line--title"></div>
+              <div class="skeleton-line skeleton-line--sub"></div>
+            </div>
+            <div class="video-skeleton" aria-hidden="true">
+              <div class="skeleton-thumb"></div>
+              <div class="skeleton-line skeleton-line--title"></div>
+              <div class="skeleton-line skeleton-line--sub"></div>
+            </div>
+            <div class="video-skeleton" aria-hidden="true">
+              <div class="skeleton-thumb"></div>
+              <div class="skeleton-line skeleton-line--title"></div>
+              <div class="skeleton-line skeleton-line--sub"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: Em Alta -->
+        <section class="feed-section" id="section-trending" aria-labelledby="heading-trending">
+          <header class="feed-section__header">
+            <div class="feed-section__title-group">
+              <span class="feed-section__icon" aria-hidden="true">&#128293;</span>
+              <h2 class="feed-section__title" id="heading-trending">
+                Em Alta
+              </h2>
+            </div>
+            <p class="feed-section__subtitle">
+              Os vídeos mais assistidos pela nossa comunidade esta semana
+            </p>
+          </header>
+
+          <!-- Wrapper do carrossel: inclui botões de seta e a trilha rolável -->
+          <div class="carousel-wrapper" id="carousel-trending">
+
+            <!-- Botão seta esquerda -->
+            <button class="carousel-btn carousel-btn--prev" id="carousel-prev" onclick="scrollCarousel('prev')" aria-label="Ver vídeos anteriores" aria-controls="grid-trending">
+              <img src="assets/esquerda.png" alt="" aria-hidden="true" class="carousel-icon" />
+            </button>
+
+            <div class="video-grid video-grid--carousel" id="grid-trending" role="list" aria-label="Vídeos em alta" aria-live="polite" aria-busy="true">
+              <div class="video-skeleton" aria-hidden="true">
+                <div class="skeleton-thumb"></div>
+                <div class="skeleton-line skeleton-line--title"></div>
+                <div class="skeleton-line skeleton-line--sub"></div>
+              </div>
+              <div class="video-skeleton" aria-hidden="true">
+                <div class="skeleton-thumb"></div>
+                <div class="skeleton-line skeleton-line--title"></div>
+                <div class="skeleton-line skeleton-line--sub"></div>
+              </div>
+              <div class="video-skeleton" aria-hidden="true">
+                <div class="skeleton-thumb"></div>
+                <div class="skeleton-line skeleton-line--title"></div>
+                <div class="skeleton-line skeleton-line--sub"></div>
+              </div>
+            </div>
+
+            <button class="carousel-btn carousel-btn--next" id="carousel-next" onclick="scrollCarousel('next')" aria-label="Ver próximos vídeos" aria-controls="grid-trending">
+              <img src="assets/direita.png" alt="" aria-hidden="true" class="carousel-icon" />
+            </button>
+
+          </div><!-- /.carousel-wrapper -->
+        </section>
+
+      </div><!-- /.feed-container -->
+    </main><!-- /#feed-main -->
+
+    <!-- ── Rodapé ── -->
+    <footer class="feed-footer" role="contentinfo">
+      <div class="feed-container">
+        <p>
+          <img src="assets/logo-amarelo.png" alt="" aria-hidden="true" class="logo-icon" />
+          Aprender Juntos &mdash; Projeto de Extensão Universitária
+        </p>
+        <p class="feed-footer__sub">
+          Feito com carinho para quem quer aprender no seu tempo.
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /#feed-page -->
+
+
+
+  <!-- =====================================================
+       TELA DO PLAYER (RF05 · RF06 · RF07 · RF09)
+       Visível ao clicar em "Assistir Aula" num card do feed.
+  ====================================================== -->
+  <div id="player-page" class="page-hidden" aria-hidden="true">
+
+    <!-- ── Cabeçalho do player ── -->
+    <header class="player-header" role="banner">
+      <div class="player-header__inner">
+
+        <!-- Botão voltar — grande, claro, acessível -->
+        <button class="btn-back" id="btn-back" onclick="closeVideoPlayer()" aria-label="Voltar para o início">
+          <span class="btn-back__arrow" aria-hidden="true">&#8592;</span>
+          <span class="btn-back__label">Voltar para o Início</span>
+        </button>
+
+        <!-- Logo menor à direita -->
+        <div class="player-header__logo" aria-hidden="true">
+          <img src="assets/logo-azul.png" alt="" aria-hidden="true" class="logo-icon" />
+          <span class="logo-text">Aprender Juntos</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ── Corpo do player ── -->
+    <main class="player-main" role="main">
+      <div class="player-container">
+
+        <!-- ── Bloco do vídeo ── -->
+        <section class="player-video-section" aria-label="Vídeo da aula">
+
+          <!-- Wrapper 16:9 responsivo — iframe injetado via JS -->
+          <div class="player-embed-wrapper" id="player-embed-wrapper">
+            <!-- O iframe é injetado aqui por openVideoPlayer() -->
+          </div>
+
+          <!-- Título do vídeo — preenchido via JS -->
+          <h1 class="player-video-title" id="player-video-title"></h1>
+
+        </section>
+
+        <!-- ── Seção de comentários (RF06 · RF07 · RF09) ── -->
+        <section class="player-comments-section" aria-labelledby="comments-heading" id="player-comments-section">
+
+          <h2 class="comments-heading" id="comments-heading">
+            <span aria-hidden="true">&#128172;</span>
+            Conversa da Turma
+          </h2>
+
+          <!-- Formulário de novo comentário (RF06) -->
+          <div class="comment-form-wrapper" id="comment-form-wrapper">
+            <form class="comment-form" id="comment-form" novalidate onsubmit="handleCommentSubmit(event)" aria-label="Escrever um comentário">
+              <!-- Avatar do usuário logado -->
+              <div class="comment-form__avatar" id="comment-form-avatar" aria-hidden="true"></div>
+
+              <div class="comment-form__body">
+                <label class="sr-only" for="comment-input">
+                  Escreva seu comentário ou pergunta
+                </label>
+                <textarea id="comment-input" class="comment-input" name="comment" placeholder="Escreva seu comentário, dúvida ou conte uma lembrança… 💛" rows="3" maxlength="600" aria-required="true" aria-describedby="comment-char-count"></textarea>
+
+                <div class="comment-form__footer">
+                  <span class="comment-char-count" id="comment-char-count" aria-live="polite">0 / 600</span>
+
+                  <button type="submit" class="btn-comment-submit" id="btn-comment-submit">
+                    <span class="btn-text">Publicar</span>
+                    <span class="btn-loader" aria-hidden="true" hidden></span>
+                  </button>
+                </div>
+
+                <!-- Erro do formulário -->
+                <div class="form-error" id="comment-error" role="alert" aria-live="assertive" hidden></div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Lista de comentários — preenchida via JS -->
+          <!-- O tópico fixado (isPinned) será o primeiro elemento -->
+          <div id="comments-list" role="list" aria-label="Comentários da turma" aria-live="polite">
+            <!-- Skeleton de comentários -->
+            <div class="comment-skeleton" aria-hidden="true">
+              <div class="comment-skeleton__avatar"></div>
+              <div class="comment-skeleton__body">
+                <div class="comment-skeleton__line comment-skeleton__line--name"></div>
+                <div class="comment-skeleton__line comment-skeleton__line--text"></div>
+                <div class="comment-skeleton__line comment-skeleton__line--text"></div>
+              </div>
+            </div>
+            <div class="comment-skeleton" aria-hidden="true">
+              <div class="comment-skeleton__avatar"></div>
+              <div class="comment-skeleton__body">
+                <div class="comment-skeleton__line comment-skeleton__line--name"></div>
+                <div class="comment-skeleton__line comment-skeleton__line--text"></div>
+              </div>
+            </div>
+          </div>
+
+        </section><!-- /.player-comments-section -->
+
+      </div><!-- /.player-container -->
+    </main>
+
+  </div><!-- /#player-page -->
+
+  <!-- =====================================================
+       MODAL DE CONFIGURAÇÕES
+  ====================================================== -->
+  <div id="settings-modal-overlay" class="settings-modal-overlay page-hidden" onclick="closeSettings(event)" aria-hidden="true">
+    <div class="settings-modal" onclick="event.stopPropagation()" role="dialog" aria-labelledby="settings-modal-title">
+
+      <!-- Cabeçalho do modal -->
+      <div class="settings-modal__header">
+        <h2 class="settings-modal__title" id="settings-modal-title">Configurações</h2>
+        <button class="btn-close-modal" onclick="closeSettings()" aria-label="Fechar configurações" title="Fechar">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <!-- Abas de navegação -->
+      <nav class="settings-tabs" role="tablist" aria-label="Abas de configuração">
+        <button class="settings-tab settings-tab--active" id="tab-personal" role="tab" aria-selected="true" aria-controls="panel-personal" onclick="switchSettingsTab('personal')">
+          <span class="settings-tab__icon" aria-hidden="true">👤</span>
+          <span class="settings-tab__label">Pessoal</span>
+        </button>
+        <button class="settings-tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" onclick="switchSettingsTab('settings')">
+          <span class="settings-tab__icon" aria-hidden="true">⚙️</span>
+          <span class="settings-tab__label">Configurações</span>
+        </button>
+      </nav>
+
+      <!-- Painel: Pessoal -->
+      <div class="settings-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
+        <div class="settings-panel__inner">
+
+          <!-- Seleção de gênero -->
+          <div class="settings-section">
+            <h3 class="settings-section__title">Gênero</h3>
+            <p class="settings-section__hint">Escolha uma opção (opcional)</p>
+
+            <div class="gender-options">
+              <button class="gender-option gender-option--none" id="gender-none" onclick="setGender('none')" aria-pressed="true" title="Nenhum">
+                <span class="gender-option__icon" aria-hidden="true">○</span>
+                <span class="gender-option__label">Nenhum</span>
+              </button>
+
+              <button class="gender-option gender-option--male" id="gender-male" onclick="setGender('male')" aria-pressed="false" title="Homem">
+                <span class="gender-option__icon" aria-hidden="true">♂️</span>
+                <span class="gender-option__label">Homem</span>
+              </button>
+
+              <button class="gender-option gender-option--female" id="gender-female" onclick="setGender('female')" aria-pressed="false" title="Mulher">
+                <span class="gender-option__icon" aria-hidden="true">♀️</span>
+                <span class="gender-option__label">Mulher</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Seleção de idade -->
+          <div class="settings-section">
+            <h3 class="settings-section__title">Idade</h3>
+
+            <div class="age-slider-wrapper">
+              <input type="range" id="age-slider" class="age-slider" min="18" max="100" value="18" oninput="updateAgeDisplay(this.value)" onchange="saveAge(this.value)" aria-label="Selecionar idade">
+
+              <div class="age-display">
+                <span class="age-display__value" id="age-value">18</span>
+                <span class="age-display__unit">anos</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Painel: Configurações -->
+      <div class="settings-panel settings-panel--hidden" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <div class="settings-panel__inner">
+
+          <!-- Modo escuro -->
+          <div class="settings-section">
+            <div class="dark-mode-toggle">
+              <div class="dark-mode-info">
+                <h3 class="settings-section__title">Modo Escuro</h3>
+                <p class="settings-section__hint">Reduz o brilho da tela para maior conforto visual</p>
+              </div>
+
+              <label class="toggle-switch">
+                <input type="checkbox" id="dark-mode-toggle" class="toggle-switch__input" onchange="toggleDarkMode()" aria-label="Ativar modo escuro">
+                <span class="toggle-switch__slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /#settings-modal-overlay -->
+
+  <script src="app.js"></script>
+</body>
+
+</html>
